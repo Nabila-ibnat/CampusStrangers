@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampusStrangers — Verified Student Random Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="Go to home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </span>
+      <span>Campus<strong>Strangers</strong></span>
+    </button>
+
+    <div class="topbar-right">
+      <span class="live-pill" id="livePill" title="Verified students online">
+        <span class="dot"></span>
+        <span id="liveCount">0 online</span>
+      </span>
+      <button class="icon-btn hidden" id="friendsToggleBtn" type="button" title="Friends">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span class="badge-count hidden" id="friendsBadge">0</span>
+      </button>
+      <button class="ghost-btn sm" id="adminToggleBtn" type="button">Admin</button>
+      <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Toast Stack -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <!-- 1. Landing View -->
+    <section class="view" id="viewLanding">
+      <div class="hero">
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Verified University Students Only
+        </div>
+        <h1>Talk to a random <span class="accent-text">verified student</span> — anonymously.</h1>
+        <p class="hero-sub">
+          Pair 1-on-1 with students from your own campus or across Bangladesh universities.
+          Every user verifies with a campus email OTP or student ID card. Chats vanish when you leave.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn lg" id="startChattingBtn" type="button">
+            Start chatting
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <span class="hero-note">18+ only · ID photos deleted right after review</span>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>
+            </div>
+            <h3>Dual student verification</h3>
+            <p>Instant <code>.edu.bd</code> email OTP or student ID card photo reviewed by campus moderators.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </div>
+            <h3>Anonymous inside chat</h3>
+            <p>Strangers never see your name, email, or ID number. Hide your campus badge anytime.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Ephemeral & moderated</h3>
+            <p>Bangla, Banglish & English safety filter, auto-masked numbers/links, and instant reporting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Verification View -->
+    <section class="view hidden" id="viewVerify">
+      <div class="panel narrow">
+        <div class="panel-header">
+          <div class="badge verified-subtle">Step 1 of 2 · Student Verification</div>
+          <h2>Verify you're a real student</h2>
+          <p class="muted">We never show your email, name, or ID number to strangers. Choose whichever method works for your campus.</p>
+        </div>
+
+        <div class="alert error hidden" id="verifyError"></div>
+        <div class="alert info hidden" id="verifyRejection"></div>
+
+        <!-- Pending ID card status -->
+        <div id="pendingReviewBox" class="pending-box hidden">
+          <div class="spinner"></div>
+          <h3>Student ID under review</h3>
+          <p class="muted" id="pendingSummary">A campus moderator is checking your card. This page updates automatically every few seconds.</p>
+          <div class="privacy-chip">EXIF/GPS stripped · Photo will be permanently deleted upon decision</div>
+          <div class="pending-actions">
+            <button class="ghost-btn" id="refreshStatusBtn" type="button">Check status now</button>
+            <button class="ghost-btn" id="switchToEmailBtn" type="button">Or verify with campus email</button>
+          </div>
+        </div>
+
+        <!-- Dual Verification Tabs -->
+        <div id="verifyFormWrap">
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="tabEmailBtn" type="button" role="tab" aria-selected="true">
+              Campus Email OTP
+              <span class="tab-pill">Instant</span>
+            </button>
+            <button class="tab" id="tabIdBtn" type="button" role="tab" aria-selected="false">
+              ID Card Photo
+              <span class="tab-pill muted-pill">Manual</span>
+            </button>
+          </div>
+
+          <!-- Tab 1: Campus Email OTP -->
+          <div id="tabEmailPanel" class="tab-panel">
+            <div class="form-row">
+              <div class="field">
+                <label for="emailCampusSelect">University / Campus</label>
+                <select id="emailCampusSelect"></select>
+              </div>
+              <div class="field">
+                <label for="emailDeptSelect">Department</label>
+                <select id="emailDeptSelect"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="campusEmailInput">Student email address</label>
+              <input id="campusEmailInput" type="email" placeholder="name@student.buet.ac.bd or name@g.bracu.ac.bd" autocomplete="email" />
+              <span class="hint" id="emailDomainHint">Accepts official university domains (<code>.edu.bd</code>, <code>.ac.bd</code>, <code>.edu</code>).</span>
+            </div>
+
+            <button class="primary-btn full" id="sendOtpBtn" type="button">Send 6-digit OTP code</button>
+
+            <div id="otpStepBox" class="otp-box hidden">
+              <div class="alert warn hidden" id="devOtpBanner"></div>
+              <div class="field">
+                <label for="otpCodeInput">Enter 6-digit verification code</label>
+                <div class="otp-row">
+                  <input id="otpCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="otp-input" />
+                  <button class="primary-btn" id="confirmOtpBtn" type="button">Verify</button>
+                </div>
+                <span class="hint" id="otpSentHint"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Student ID Card Photo Upload -->
+          <div id="tabIdPanel" class="tab-panel hidden">
+            <div class="form-row">
+              <div class="field">
+                <label for="idCampusSelect">University / Campus</label>
+                <select id="idCampusSelect"></select>
+              </div>
+              <div class="field">
+                <label for="idDeptSelect">Department</label>
+                <select id="idDeptSelect"></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="studentIdInput">Student ID number</label>
+                <input id="studentIdInput" type="text" placeholder="e.g. 2105042 or 221-15-4890" maxlength="24" />
+              </div>
+              <div class="field">
+                <label for="fullNameHintInput">Name on card <span class="opt">(optional, moderator only)</span></label>
+                <input id="fullNameHintInput" type="text" placeholder="For quicker verification" maxlength="60" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Photo of student ID card</label>
+              <label class="dropzone" for="idPhotoInput" id="idDropzone">
+                <input id="idPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                <div id="dropzonePlaceholder">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <p><strong>Click to upload</strong> or drag & drop</p>
+                  <span class="hint">JPEG, PNG, or WebP · max 5 MB · feel free to blur barcode/address</span>
+                </div>
+                <img id="idPreviewImg" class="id-preview hidden" alt="Selected ID card preview" />
+              </label>
+            </div>
+
+            <div class="privacy-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Privacy guarantee: we strip EXIF/GPS metadata on upload, store only a hash of your ID number for ban/duplicate checks, and <strong>permanently delete the photo</strong> right after approval or rejection.</span>
+            </div>
+
+            <button class="primary-btn full" id="submitIdBtn" type="button">Submit ID for verification</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Preferences / Lobby View -->
+    <section class="view hidden" id="viewLobby">
+      <div class="panel narrow">
+        <div class="lobby-top">
+          <div>
+            <div class="badge verified-ok" id="myVerifiedBadge">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              <span>Verified</span>
+            </div>
+            <h2>Who do you want to meet?</h2>
+          </div>
+          <button class="ghost-btn sm" id="editAliasBtn" type="button">
+            Alias: <strong id="myAliasLabel">Student</strong>
+          </button>
+        </div>
+
+        <div class="field">
+          <label>Campus matching scope <span class="opt">(hard filter — never overridden)</span></label>
+          <div class="scope-grid" id="scopeGrid">
+            <button type="button" class="scope-card active" data-scope="any_campus">
+              <strong>Any verified campus</strong>
+              <span>Biggest pool across universities</span>
+            </button>
+            <button type="button" class="scope-card" data-scope="my_campus">
+              <strong>My campus only</strong>
+              <span>Strictly same university</span>
+            </button>
+            <button type="button" class="scope-card" data-scope="cross_campus">
+              <strong>Other campuses</strong>
+              <span>Meet students elsewhere</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Interests <span class="opt">(optional soft preference)</span></label>
+          <div class="chips" id="interestChips"></div>
+        </div>
+
+        <div class="toggles-row">
+          <label class="switch-row">
+            <input type="checkbox" id="preferSameDeptToggle" />
+            <span>Prefer same department <span class="opt">(relaxes after 6s)</span></span>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="hideCampusToggle" />
+            <span>Hide my campus name from stranger</span>
+          </label>
+        </div>
+
+        <button class="primary-btn lg full" id="findMatchBtn" type="button">
+          Find a stranger
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+
+        <div class="lobby-foot muted">
+          <span id="lobbyOnlineText">0 verified students online</span>
+          <span>·</span>
+          <span id="lobbyWaitingText">0 waiting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Searching View -->
+    <section class="view hidden" id="viewSearching">
+      <div class="panel narrow center-panel">
+        <div class="radar">
+          <span class="ring"></span>
+          <span class="ring r2"></span>
+          <span class="radar-core">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+        </div>
+        <h2>Finding a verified stranger…</h2>
+        <p class="muted" id="searchStatusText">Matching based on your preferences</p>
+        <div class="search-meta">
+          <span class="chip-static" id="searchScopeLabel">Any verified campus</span>
+          <span class="chip-static" id="searchTimer">0s</span>
+        </div>
+        <button class="ghost-btn" id="cancelSearchBtn" type="button">Cancel & change filters</button>
+      </div>
+    </section>
+
+    <!-- 5. Chat View -->
+    <section class="view hidden" id="viewChat">
+      <div class="chat-card">
+        <div class="chat-header">
+          <div class="partner-info">
+            <div class="partner-avatar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <div class="partner-title-row">
+                <strong id="partnerBadge">Verified Student</strong>
+                <span class="chip-mini hidden" id="sameCampusChip">Same campus</span>
+              </div>
+              <div class="partner-sub" id="chatSubtext">Anonymous · auto-deleted when you leave</div>
+            </div>
+          </div>
+
+          <div class="chat-actions">
+            <button class="action-btn" id="friendBtn" type="button" title="Add as friend (both must agree)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              <span id="friendBtnLabel">Add friend</span>
+            </button>
+            <button class="action-btn" id="saveChatBtn" type="button" title="Save chat to your device only">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="hide-sm">Save</span>
+            </button>
+            <button class="action-btn warn-hover" id="reportBtn" type="button" title="Report & end chat">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span class="hide-sm">Report</span>
+            </button>
+            <button class="action-btn danger-hover" id="blockBtn" type="button" title="Block stranger">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              <span class="hide-sm">Block</span>
+            </button>
+            <button class="primary-btn sm" id="nextBtn" type="button">Next</button>
+          </div>
+        </div>
+
+        <div class="shared-bar hidden" id="sharedBar"></div>
+
+        <div class="messages" id="messagesList" role="log" aria-live="polite"></div>
+
+        <div class="typing-row hidden" id="typingIndicator">
+          <span class="typing-dots"><i></i><i></i><i></i></span>
+          <span>Stranger is typing…</span>
+        </div>
+
+        <div class="reply-banner hidden" id="replyBanner">
+          <span id="replyBannerText"></span>
+          <button type="button" id="cancelReplyBtn" aria-label="Cancel reply">×</button>
+        </div>
+
+        <div class="chat-ended-bar hidden" id="chatEndedBar">
+          <span id="chatEndedText">Stranger left the chat.</span>
+          <div class="ended-btns">
+            <button class="ghost-btn sm" id="backToLobbyBtn" type="button">Filters</button>
+            <button class="primary-btn sm" id="endedNextBtn" type="button">Find next stranger</button>
+          </div>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Type a message… (links & phone numbers auto-hidden)" maxlength="1000" autocomplete="off" />
+          <button class="primary-btn send-btn" id="sendBtn" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Admin Verification & Moderation View -->
+    <section class="view hidden" id="viewAdmin">
+      <div class="panel wide">
+        <div class="lobby-top">
+          <div>
+            <div class="badge verified-subtle">Moderator Console</div>
+            <h2>Student ID Review & Safety Reports</h2>
+          </div>
+          <button class="ghost-btn sm" id="adminBackBtn" type="button">← Back</button>
+        </div>
+
+        <div id="adminLoginBox" class="admin-login">
+          <p class="muted">Enter the moderator passphrase to review uploaded ID cards and reported chat snapshots.</p>
+          <div class="otp-row">
+            <input id="adminPassInput" type="password" placeholder="Admin passphrase (dev: campus-admin-2026)" />
+            <button class="primary-btn" id="adminLoginBtn" type="button">Unlock</button>
+          </div>
+        </div>
+
+        <div id="adminDashboard" class="hidden">
+          <div class="stats-grid" id="adminStatsGrid"></div>
+
+          <div class="admin-toolbar">
+            <div class="tabs compact">
+              <button class="tab active" id="adminTabIds" type="button">Pending ID Cards (<span id="pendingIdsCount">0</span>)</button>
+              <button class="tab" id="adminTabReports" type="button">Open Reports (<span id="openReportsCount">0</span>)</button>
+            </div>
+            <button class="ghost-btn sm" id="adminRefreshBtn" type="button">Refresh</button>
+          </div>
+
+          <div id="adminIdsList" class="admin-list"></div>
+          <div id="adminReportsList" class="admin-list hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Friends Drawer -->
+  <aside class="drawer hidden" id="friendsDrawer" aria-label="Friends list">
+    <div class="drawer-head">
+      <h3>Verified Friends</h3>
+      <button class="icon-btn" id="closeFriendsBtn" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="muted sm">Friends appear here only when both of you agree during a chat.</p>
+    <div id="friendsList" class="friends-list"></div>
+  </aside>
+
+  <!-- Age & Rules Modal -->
+  <div class="modal-backdrop hidden" id="rulesModal">
+    <div class="modal">
+      <h3>Before you enter CampusStrangers</h3>
+      <p class="muted">Please confirm you agree to our campus safety rules:</p>
+      <ul class="rules-list">
+        <li>I confirm I am <strong>18 years or older</strong> and a current university/college student.</li>
+        <li>I will not harass, threaten, impersonate, or share explicit/non-consensual content.</li>
+        <li>I will not pressure strangers for phone numbers, social handles, or photos.</li>
+        <li>I understand abusive messages are filtered and reported chats (last 50 messages) can be reviewed to ban rule-breakers permanently.</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="rulesCancelBtn" type="button">Cancel</button>
+        <button class="primary-btn" id="rulesAgreeBtn" type="button">I'm 18+ & I agree</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal-backdrop hidden" id="reportModal">
+    <div class="modal">
+      <h3>Report this stranger</h3>
+      <p class="muted">Ending the chat will send the last 50 messages to campus moderators for review and block this user.</p>
+      <div class="field">
+        <label for="reportReasonSelect">Reason</label>
+        <select id="reportReasonSelect">
+          <option>Harassment or abusive language</option>
+          <option>Sexual / inappropriate content</option>
+          <option>Spam, scam, or phishing links</option>
+          <option>Fake student / impersonation</option>
+          <option>Asking for personal info / doxxing</option>
+          <option>Other safety concern</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="reportDetailsInput">Extra details <span class="opt">(optional)</span></label>
+        <textarea id="reportDetailsInput" rows="3" maxlength="500" placeholder="What happened?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="reportCancelBtn" type="button">Cancel</button>
+        <button class="danger-btn" id="reportConfirmBtn" type="button">Report & end chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alias Edit Modal -->
+  <div class="modal-backdrop hidden" id="aliasModal">
+    <div class="modal">
+      <h3>Edit your display alias</h3>
+      <p class="muted">Strangers only see this alias if you <strong>both</strong> agree to add each other as friends.</p>
+      <div class="field">
+        <label for="aliasInput">Alias</label>
+        <input id="aliasInput" type="text" maxlength="28" placeholder="e.g. NightOwl_CSE" />
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="aliasCancelBtn" type="button">Cancel</button>
+        <button class="primary-btn" id="aliasSaveBtn" type="button">Save alias</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
